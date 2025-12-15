@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试 - 儿童识字小报生成器</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        input, select {
+            padding: 10px;
+            margin: 10px;
+            font-size: 16px;
+            width: 100%;
+            max-width: 400px;
+        }
+        .hidden {
+            display: none;
+        }
+        .theme-btn {
+            margin: 5px;
+            padding: 8px 15px;
+            background: #2196F3;
+        }
+        .theme-btn:hover {
+            background: #1976D2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>儿童识字小报生成器测试版</h1>
+
+        <!-- API配置 -->
+        <div>
+            <h3>API配置</h3>
+            <input type="password" id="apiKey" placeholder="输入API密钥">
+        </div>
+
+        <!-- 内容输入 -->
+        <div>
+            <h3>小报内容</h3>
+            <div>
+                <label>快速选择主题：</label>
+                <div>
+                    <button class="theme-btn" data-theme="超市">🛒 超市</button>
+                    <button class="theme-btn" data-theme="医院">🏥 医院</button>
+                    <button class="theme-btn" data-theme="公园">🌳 公园</button>
+                    <button class="theme-btn" data-theme="学校">🏫 学校</button>
+                </div>
+            </div>
+            <input type="text" id="topic" placeholder="主题/场景">
+            <input type="text" id="title" placeholder="小报标题">
+            <select id="aspectRatio">
+                <option value="3:4">竖版 A4 (3:4)</option>
+                <option value="4:3">横版 (4:3)</option>
+                <option value="1:1">正方形 (1:1)</option>
+            </select>
+        </div>
+
+        <!-- 生成按钮 -->
+        <button id="generateBtn">🎨 生成识字小报</button>
+
+        <!-- 进度显示 -->
+        <div id="progressSection" class="hidden">
+            <h3>⏳ 正在生成中...</h3>
+            <div id="progressText">准备生成...</div>
+        </div>
+
+        <!-- 结果展示 -->
+        <div id="resultSection" class="hidden">
+            <h3>🎉 生成成功！</h3>
+            <img id="resultImage" src="" alt="生成的识字小报" style="max-width: 100%; margin: 10px 0;">
+            <br>
+            <button id="downloadBtn">💾 下载图片</button>
+            <button id="newGenerateBtn">🔄 生成新的小报</button>
+        </div>
+
+        <!-- 错误提示 -->
+        <div id="errorSection" class="hidden">
+            <h3>😅 出错了！</h3>
+            <p id="errorMessage"></p>
+            <button id="retryBtn">🔄 重试</button>
+        </div>
+    </div>
+
+    <script>
+        // 调试信息
+        console.log('页面加载开始');
+
+        // 确保DOM加载完成
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM已加载');
+
+            // 获取所有元素
+            const elements = {
+                apiKey: document.getElementById('apiKey'),
+                topic: document.getElementById('topic'),
+                title: document.getElementById('title'),
+                aspectRatio: document.getElementById('aspectRatio'),
+                generateBtn: document.getElementById('generateBtn'),
+                progressSection: document.getElementById('progressSection'),
+                resultSection: document.getElementById('resultSection'),
+                errorSection: document.getElementById('errorSection'),
+                resultImage: document.getElementById('resultImage'),
+                downloadBtn: document.getElementById('downloadBtn'),
+                newGenerateBtn: document.getElementById('newGenerateBtn'),
+                retryBtn: document.getElementById('retryBtn'),
+                errorMessage: document.getElementById('errorMessage'),
+                progressText: document.getElementById('progressText')
+            };
+
+            console.log('获取的元素:', elements);
+
+            // 验证元素是否都存在
+            for (const [key, element] of Object.entries(elements)) {
+                if (!element) {
+                    console.error(`元素未找到: ${key}`);
+                } else {
+                    console.log(`元素已找到: ${key}`, element);
+                }
+            }
+
+            // 测试按钮点击
+            if (elements.generateBtn) {
+                elements.generateBtn.addEventListener('click', function() {
+                    console.log('生成按钮被点击！');
+                    alert('按钮点击成功！');
+                });
+            }
+
+            // 预设主题按钮
+            const themeButtons = document.querySelectorAll('.theme-btn');
+            console.log('找到主题按钮数量:', themeButtons.length);
+
+            themeButtons.forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    console.log('主题按钮被点击:', e.target.dataset.theme);
+                    const theme = e.target.dataset.theme;
+                    elements.topic.value = theme;
+                    elements.title.value = `《走进${theme}》`;
+                });
+            });
+
+            console.log('事件监听器已绑定');
+        });
+
+        // 检查是否有JavaScript错误
+        window.onerror = function(message, source, lineno, colno, error) {
+            console.error('JavaScript错误:', {
+                message: message,
+                source: source,
+                lineno: lineno,
+                colno: colno,
+                error: error
+            });
+            alert('JavaScript错误: ' + message);
+            return false;
+        };
+
+        console.log('脚本加载完成');
+    </script>
+</body>
+</html>

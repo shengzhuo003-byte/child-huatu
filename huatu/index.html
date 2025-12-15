@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童识字小报生成器 - 让学习更有趣！</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+KuaiLe&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+    <style>
+        /* 确保按钮可点击 */
+        .generate-btn {
+            pointer-events: auto !important;
+            z-index: 10 !important;
+            position: relative !important;
+        }
+
+        /* 修复可能的遮挡问题 */
+        .btn-bg-animation {
+            pointer-events: none !important;
+        }
+
+        /* 调试样式 - 按钮高亮 */
+        button {
+            outline: 2px solid red !important;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景装饰 -->
+    <div class="bg-decorations">
+        <div class="star star1">⭐</div>
+        <div class="star star2">✨</div>
+        <div class="star star3">🌟</div>
+        <div class="cloud cloud1">☁️</div>
+        <div class="cloud cloud2">☁️</div>
+        <div class="rainbow">🌈</div>
+    </div>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 标题区域 -->
+        <header class="header">
+            <h1 class="title">
+                <span class="title-emoji">📚</span>
+                儿童识字小报生成器
+                <span class="title-emoji">🎨</span>
+            </h1>
+            <p class="subtitle">让学习变得更有趣！</p>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- API配置区域 -->
+            <div class="api-config card">
+                <h2 class="card-title">
+                    <span class="emoji">🔑</span>
+                    API配置
+                </h2>
+                <div class="input-group">
+                    <label for="apiKey">API密钥：</label>
+                    <div class="password-input">
+                        <input type="password" id="apiKey" placeholder="请输入您的Nano Banana Pro API密钥">
+                        <button type="button" id="toggleApiKey" class="toggle-btn">
+                            <span class="eye-icon">👁️</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="save-hint">
+                    <span class="emoji">💾</span>
+                    密钥将保存在本地浏览器中
+                </div>
+            </div>
+
+            <!-- 内容输入区域 -->
+            <div class="input-section card">
+                <h2 class="card-title">
+                    <span class="emoji">✏️</span>
+                    小报内容设置
+                </h2>
+
+                <!-- 预设主题 -->
+                <div class="preset-themes">
+                    <h3>快速选择主题：</h3>
+                    <div class="theme-buttons">
+                        <button class="theme-btn" data-theme="超市">🛒 超市</button>
+                        <button class="theme-btn" data-theme="医院">🏥 医院</button>
+                        <button class="theme-btn" data-theme="公园">🌳 公园</button>
+                        <button class="theme-btn" data-theme="学校">🏫 学校</button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="topic">主题/场景：</label>
+                    <input type="text" id="topic" placeholder="例如：超市、医院、公园">
+                </div>
+
+                <div class="input-group">
+                    <label for="title">小报标题：</label>
+                    <input type="text" id="title" placeholder="例如：《走进超市》《快乐医院》">
+                </div>
+
+                <div class="input-group">
+                    <label for="aspectRatio">图片比例：</label>
+                    <select id="aspectRatio">
+                        <option value="3:4">竖版 A4 (3:4)</option>
+                        <option value="4:3">横版 (4:3)</option>
+                        <option value="1:1">正方形 (1:1)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 生成按钮 -->
+            <div class="generate-section">
+                <button id="generateBtn" class="generate-btn" type="button">
+                    <span class="btn-content">
+                        <span class="btn-emoji">🎨</span>
+                        <span class="btn-text">生成识字小报</span>
+                    </span>
+                    <div class="btn-bg-animation"></div>
+                </button>
+            </div>
+
+            <!-- 进度显示区域 -->
+            <div id="progressSection" class="progress-section hidden">
+                <div class="progress-card card">
+                    <h3 class="card-title">
+                        <span class="emoji">⏳</span>
+                        正在生成中...
+                    </h3>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+                    <p class="progress-text">AI正在努力绘制可爱的小报，请稍候...</p>
+                    <div class="loading-animation">
+                        <div class="loading-circle"></div>
+                        <div class="loading-circle"></div>
+                        <div class="loading-circle"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 结果展示区域 -->
+            <div id="resultSection" class="result-section hidden">
+                <div class="result-card card">
+                    <h3 class="card-title">
+                        <span class="emoji">🎉</span>
+                        生成成功！
+                    </h3>
+                    <div class="result-image-container">
+                        <img id="resultImage" src="" alt="生成的识字小报" class="result-image">
+                        <div class="image-overlay">
+                            <button id="downloadBtn" class="download-btn" type="button">
+                                <span class="btn-emoji">💾</span>
+                                下载图片
+                            </button>
+                            <button id="newGenerateBtn" class="new-generate-btn" type="button">
+                                <span class="btn-emoji">🔄</span>
+                                生成新的小报
+                            </button>
+                        </div>
+                    </div>
+                    <div class="result-tips">
+                        <p class="tip">
+                            <span class="emoji">💡</span>
+                            小贴士：您可以右键保存图片，或点击下载按钮保存到本地
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 错误提示区域 -->
+            <div id="errorSection" class="error-section hidden">
+                <div class="error-card card">
+                    <h3 class="card-title">
+                        <span class="emoji">😅</span>
+                        哎呀，出错了！
+                    </h3>
+                    <p id="errorMessage" class="error-message"></p>
+                    <button id="retryBtn" class="retry-btn" type="button">
+                        <span class="btn-emoji">🔄</span>
+                        重试
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p class="footer-text">
+                <span class="emoji">❤️</span>
+                为儿童教育设计
+                <span class="emoji">🌈</span>
+            </p>
+        </footer>
+    </div>
+
+    <!-- 成功动画弹窗 -->
+    <div id="successModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="success-animation">
+                <div class="success-emoji">🎊</div>
+                <h2>生成成功！</h2>
+                <p>识字小报已经准备好了</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 使用没有编码问题的JavaScript文件 -->
+    <script src="script-new.js"></script>
+</body>
+</html>
